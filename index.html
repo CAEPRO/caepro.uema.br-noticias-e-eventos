@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notícias e Eventos - CAEPRO</title>
+
+  <!-- Ícone da aba do navegador -->
+  <link rel="icon" href="bc3e0ba4-d7ed-4e65-b3ec-5a38038e5a47.png" />
+
+  <!-- Fonte Montserrat do Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Ícones do Font Awesome para usar ícones legais -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* Definindo cores e fonte para o site */
+    :root {
+      --orange: #f37321;
+      --dark-blue: #011b47;
+      --white: #ffffff;
+      --font: 'Montserrat', sans-serif;
+    }
+
+    /* Estilos básicos do corpo da página */
+    body {
+      margin: 0; /* sem margem */
+      font-family: var(--font); /* fonte Montserrat */
+      background: linear-gradient(to bottom, var(--orange) 40%, var(--dark-blue) 60%);
+      color: var(--white); /* texto branco */
+      min-height: 100vh; /* altura total da tela */
+      padding: 40px 10px 60px; /* espaço interno */
+      display: flex;
+      justify-content: center; /* centraliza horizontalmente */
+      align-items: flex-start; /* começa do topo */
+      text-align: center; /* textos centralizados */
+    }
+
+    /* Container que limita a largura e centraliza conteúdo */
+    .container {
+      max-width: 700px;
+      width: 100%;
+    }
+
+    /* Logo com formato circular e tamanho */
+    .logo {
+      width: 150px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Título principal */
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 2px #00000033; /* sombra suave */
+    }
+
+    /* Subtítulo */
+    p.subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 35px;
+      font-weight: 500;
+      text-shadow: 1px 1px 3px #00000033;
+    }
+
+    /* Cada notícia fica dentro deste cartão branco */
+    .news-card {
+      background-color: var(--white); /* fundo branco */
+      color: #000; /* texto preto dentro do cartão */
+      border-radius: 15px; /* cantos arredondados */
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15); /* sombra leve */
+      padding: 20px 25px; /* espaço dentro do cartão */
+      margin-bottom: 25px; /* espaço entre cartões */
+      text-align: left; /* texto alinhado à esquerda */
+      transition: box-shadow 0.3s ease; /* animação suave ao passar o mouse */
+    }
+
+    /* Sombra maior quando passa o mouse no cartão */
+    .news-card:hover {
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    /* Título da notícia */
+    .news-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* Data da notícia */
+    .news-date {
+      font-size: 0.9rem;
+      color: #666666; /* cinza escuro */
+      margin-bottom: 12px;
+      font-style: italic; /* itálico */
+    }
+
+    /* Descrição curta da notícia */
+    .news-description {
+      font-size: 1rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    /* Link para mais detalhes da notícia */
+    .news-link {
+      color: var(--orange);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Efeito hover no link */
+    .news-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Social icons footer */
+    .social-icons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .social-icons a {
+      color: var(--white);
+      font-size: 1.6rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--orange);
+    }
+
+    /* Rodapé com texto claro e sombra */
+    footer {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: #eeeeeeaa;
+      font-weight: 500;
+      text-shadow: 1px 1px 2px #00000033;
+      text-align: center;
+    }
+
+    /* Ajustes para telas pequenas */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      .news-card {
+        padding: 15px 18px;
+      }
+      .news-title {
+        font-size: 1.15rem;
+      }
+      .container {
+        max-width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>Centro Acadêmico de Engenharia de Produção</h1>
+    <h2>Notícias e Eventos</h2>
+
+    <!-- Subtítulo explicativo -->
+    <p class="subtitle">Fique por dentro das últimas novidades e acontecimentos do CAEPRO e UEMA</p>
+
+    <!--
+      COMEÇANDO A LISTA DE NOTÍCIAS
+      -----------------------------------
+      Para adicionar uma nova notícia, siga estes passos:
+      1. Copie todo este bloco (do <article> até </article>) abaixo e cole depois do último artigo.
+      2. No <h2 class="news-title">, escreva o título da notícia/evento.
+      3. No <time class="news-date" datetime="YYYY-MM-DD">, coloque a data da notícia no formato ano-mês-dia (ex: 2025-08-15)
+         e entre as tags coloque a data em formato mais legível (ex: 15 de agosto de 2025).
+      4. No <p class="news-description">, escreva uma descrição curta, explicando a notícia.
+      5. No <a href="URL" class="news-link" target="_blank" rel="noopener">, coloque o link para saber mais ou ler a notícia completa.
+         Se não tiver link, pode retirar esse <a> inteiro.
+    -->
+
+    <article class="news-card">
+      <h2 class="news-title">Semana de Engenharia de Produção 2025</h2>
+      <time class="news-date" datetime="2025-09-10">10 de setembro de 2025</time>
+      <p class="news-description">
+        Participe da Semana de Engenharia de Produção com palestras, workshops e networking com profissionais da área. Evento gratuito e aberto a todos os estudantes.
+      </p>
+      <a href="https://link-evento.com" class="news-link" target="_blank" rel="noopener">Saiba mais</a>
+    </article>
+
+    <article class="news-card">
+      <h2 class="news-title">Nova Resolução para Estágio Supervisionado</h2>
+      <time class="news-date" datetime="2025-07-25">25 de julho de 2025</time>
+      <p class="news-description">
+        Foi publicada a nova resolução que atualiza as normas para realização de estágio supervisionado dos estudantes do curso. Confira as principais mudanças.
+      </p>
+      <a href="https://link-resolucao.com" class="news-link" target="_blank" rel="noopener">Leia a resolução</a>
+    </article>
+
+    <article class="news-card">
+      <h2 class="news-title">Inscrições Abertas para a Direção do CAEPRO</h2>
+      <time class="news-date" datetime="2025-08-15">15 de agosto de 2025</time>
+      <p class="news-description">
+        Estão abertas as inscrições para a eleição da nova diretoria do CAEPRO. Participe e faça parte da gestão que vai representar os estudantes.
+      </p>
+      <a href="https://forms.gle/formulario-diretoria" class="news-link" target="_blank" rel="noopener">Inscreva-se aqui</a>
+    </article>
+
+    <!--
+      FIM DA LISTA DE NOTÍCIAS
+    -->
+
+    <div class="social-icons">
+      <a href="https://instagram.com/caepro.uema" target="_blank" aria-label="Instagram CAEPRO">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="mailto:caepro@uema.br" target="_blank" aria-label="E-mail CAEPRO">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <!--
+      </a>
+      <a href="https://wa.me/5598999999999" target="_blank" aria-label="WhatsApp CAEPRO">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      -->
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+      © 2025 CAEPRO - UEMA
+    </footer>
+  </div>
+</body>
+</html>
